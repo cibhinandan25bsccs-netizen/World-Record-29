@@ -6,28 +6,33 @@ import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
 import 'theme/app_theme.dart';
 
-class RainWaterApp extends StatefulWidget {
-  const RainWaterApp({super.key});
+class TrainTailApp extends StatefulWidget {
+  const TrainTailApp({super.key});
 
   @override
-  State<RainWaterApp> createState() => _RainWaterAppState();
+  State<TrainTailApp> createState() => _TrainTailAppState();
 }
 
-class _RainWaterAppState extends State<RainWaterApp> {
-  final ThemeMode _themeMode = ThemeMode.system;
+class _TrainTailAppState extends State<TrainTailApp> {
+  static const _themeMode = ThemeMode.system;
   int _selectedIndex = 0;
+
+  void _selectTab(int index) {
+    if (index == _selectedIndex) return;
+    setState(() => _selectedIndex = index);
+  }
 
   @override
   Widget build(BuildContext context) {
     final destinations = <Widget>[
-      DashboardScreen(onCalculate: () => setState(() => _selectedIndex = 1)),
-      const CalculatorScreen(),
-      const HistoryScreen(),
-      const GuideScreen(),
+      DashboardScreen(onSelectTab: _selectTab),
+      CalculatorScreen(onOpenGuide: () => _selectTab(3)),
+      HistoryScreen(onPlanTreats: () => _selectTab(1)),
+      GuideScreen(onOpenCalculator: () => _selectTab(1)),
     ];
 
     return MaterialApp(
-      title: 'RainWater Calculator',
+      title: 'Train Tail',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
@@ -36,10 +41,10 @@ class _RainWaterAppState extends State<RainWaterApp> {
         body: IndexedStack(index: _selectedIndex, children: destinations),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _selectedIndex,
-          onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+          onDestinationSelected: _selectTab,
           destinations: const [
             NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-            NavigationDestination(icon: Icon(Icons.calculate_outlined), selectedIcon: Icon(Icons.calculate), label: 'Calculate'),
+            NavigationDestination(icon: Icon(Icons.calculate_outlined), selectedIcon: Icon(Icons.calculate), label: 'Treats'),
             NavigationDestination(icon: Icon(Icons.history_outlined), selectedIcon: Icon(Icons.history), label: 'History'),
             NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: 'Guide'),
           ],

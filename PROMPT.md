@@ -8,10 +8,10 @@
 ```text
 Build a mobile application with Flutter.
 
-App name: <YOUR APP NAME>
-Statement: <1-2 lines: what the app does, and who it is for>
-Outcome: <1-2 lines: what "done" looks like when you open the app>
-Template: <TEMPLATE REPO URL, or the folder path on this machine>
+App name: Train Tail
+Statement: Train Tail is an offline-first dog-training companion for dog owners using positive reinforcement. It helps plan short training sessions, estimate daily training-treat budgets, and track command practice without an account or network connection.
+Outcome: Opening Train Tail shows a warm Material 3 dashboard with the dog's daily training focus, quick access to the training-treat calculator, recent saved history, and a practical training guide in light or dark mode.
+Template: C:/World-Record/Common-Template
 Working folder: Source-Code (the Flutter project lives and runs from here)
 
 STANDING RULES - apply to every step below:
@@ -152,8 +152,9 @@ Six milestones also produce the six development screenshots in `assets/screensho
 
 ## Notes
 
-- `Template:` is a placeholder on purpose — replace it with the repo URL or the local folder path
-  on whichever machine you paste this.
+- The prompt block above is pre-configured for **Train Tail** (`train_tail`, Android package
+  `com.example.train_tail`). To reuse this template for another app, edit the `App name`,
+  `Statement`, `Outcome`, and `Template` lines (adjusting `Template` for the target machine).
 - Screenshots capture the **whole primary screen**, so keep only Chrome visible before capturing.
 - The `.apk` and `.aab` are built and reported but not committed unless you ask; a 50 MB+ binary
   in Git triggers GitHub's size warning.
