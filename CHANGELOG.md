@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5a7126d] - 2026-12-30 13:21:38 IST
+
+- **Progression**: `0d4bb80` --> `daadc42` --> `5a7126d`
+- **Old Commit Hash**: `0d4bb80` (changelog commit: `daadc42`)
+- **New Commit Hash**: `5a7126d`
+- **Timestamp (IST)**: `2026-12-30 13:21:38 IST`
+- **Commit Message**: `feat(auth): add login page with validation and password reset flow`
+
+### Progression Summary
+Added a Train Tail login screen with email input, password show/hide toggle, and a forgot-password reset view.
+Added email and password Form validation that blocks authentication calls until inputs pass validation.
+Connected the form to an injectable AuthService interface; the default OfflineAuthService reports honestly that no auth backend is connected rather than faking sign-in.
+Added Home header Sign in navigation, rounded input borders in the theme, validator and widget tests, and updated docs; Flutter tests could not be run locally because no SDK is installed.
+
+### Keylogger Report
+Checked setup/keylogger/Windows/logs/ for the latest session log; only .gitkeep is present and no .log files exist.
+Because no keylogger log file was recorded, keystrokes could not be replayed or compared against this commit.
+The commit contents were verified directly from git and contain only the login screen, validators, AuthService, tests, and docs updates.
+No secrets and no android/local.properties files were included in the staged commit.
+
+---
+
 ## [0d4bb80] - 2026-12-29 15:49:47 IST
 
 - **Progression**: `c4aced2` --> `0d4bb80`
