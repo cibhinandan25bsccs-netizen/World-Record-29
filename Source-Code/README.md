@@ -29,7 +29,16 @@ flutter build apk --release
 | Training treat calculator (live) | `lib/screens/calculator_screen.dart` |
 | Training history | `lib/screens/history_screen.dart` |
 | Training guide | `lib/screens/guide_screen.dart` |
+| Login & forgot-password page | `lib/screens/login_screen.dart` |
+| Auth interface & default offline service | `lib/services/auth_service.dart` |
+| Email & password validators | `lib/utils/auth_validators.dart` |
 | Widget tests (nav + 360px phone overflow check) | `test/widget_test.dart` |
 | Calculator unit tests | `test/treat_calculator_test.dart` |
+| Auth validator unit tests | `test/auth_validators_test.dart` |
+| Login widget & flow tests | `test/login_screen_test.dart` |
+
+## Authentication
+
+Train Tail is offline-first and does **not** ship with an authentication backend (`firebase_auth`, `supabase`, etc. are not dependencies). The Home header **Sign in** button opens `LoginScreen`, which validates email/password locally and delegates to an injectable `AuthService` (`lib/services/auth_service.dart`). Until a real provider is connected, `OfflineAuthService` returns a clear "not connected" message instead of faking sign-in. Plug in a provider by implementing `AuthService` and passing it to `LoginScreen(authService: ...)`.
 
 Do not commit `android/local.properties` or build output (`.dart_tool/`, `build/`).

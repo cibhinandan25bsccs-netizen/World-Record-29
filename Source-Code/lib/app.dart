@@ -4,6 +4,7 @@ import 'screens/calculator_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
+import 'screens/login_screen.dart';
 import 'theme/app_theme.dart';
 
 class TrainTailApp extends StatefulWidget {
@@ -14,6 +15,7 @@ class TrainTailApp extends StatefulWidget {
 }
 
 class _TrainTailAppState extends State<TrainTailApp> {
+  final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
   static const _themeMode = ThemeMode.system;
   int _selectedIndex = 0;
 
@@ -22,16 +24,23 @@ class _TrainTailAppState extends State<TrainTailApp> {
     setState(() => _selectedIndex = index);
   }
 
+  void _openLogin() {
+    _navigatorKey.currentState?.push(
+      MaterialPageRoute<void>(builder: (_) => const LoginScreen()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final destinations = <Widget>[
-      DashboardScreen(onSelectTab: _selectTab),
+      DashboardScreen(onSelectTab: _selectTab, onOpenLogin: _openLogin),
       CalculatorScreen(onOpenGuide: () => _selectTab(3)),
       HistoryScreen(onPlanTreats: () => _selectTab(1)),
       GuideScreen(onOpenCalculator: () => _selectTab(1)),
     ];
 
     return MaterialApp(
+      navigatorKey: _navigatorKey,
       title: 'Train Tail',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,

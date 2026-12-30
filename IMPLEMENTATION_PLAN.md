@@ -13,6 +13,7 @@
 - **History** (`HistoryScreen`, `history_screen.dart`): saved treat plans and training session logs with date, summary, and delete support.
 - **Guide** (`GuideScreen`, `guide_screen.dart`): positive-reinforcement tips, session-length guidance, and the 10% treat-budget reference.
 - **Settings** (planned `SettingsScreen`, `settings_screen.dart` in M6): theme mode selection, units preference (kg/lb), default treat-share preference, data reset, and app information.
+- **Login / Account** (`LoginScreen`, `login_screen.dart`, added): opened from the Home header **Sign in** action without gating offline usage. Includes email and password fields, show/hide password toggle, inline forgot-password reset view, `Form` validation (`lib/utils/auth_validators.dart`), and an injectable `AuthService` (`lib/services/auth_service.dart`). No auth provider is configured in this repo yet; `OfflineAuthService` reports that honestly instead of simulating a login.
 
 ## Bottom Navigation
 
@@ -40,7 +41,7 @@ Settings is reached from the Dashboard/AppBar in M6 so the existing four-destina
   - `lib/screens/` (exists): `dashboard_screen.dart`, `calculator_screen.dart`, `history_screen.dart`, `guide_screen.dart` (plus `settings_screen.dart` added inside `lib/screens/` in M6).
   - `lib/theme/` (exists): `app_theme.dart` light/dark themes and seed color.
   - `lib/models/` (planned M3): `TreatPlan`, `TrainingSession`, and `AppPreferences` JSON models.
-  - `lib/services/` (planned M3): `SharedPreferences` JSON load/save service.
+  - `lib/services/` (`auth_service.dart` exists; `SharedPreferences` persistence service planned in M3).
   - `lib/providers/` (planned M3/M4): `ChangeNotifier` controllers exposed with Flutter's built-in `ListenableBuilder` (no extra state-management dependency).
   - `lib/widgets/` (planned M2+): reusable result cards and numeric input fields.
   - `lib/utils/` (planned M2): treat-budget calculation and kg/lb formatting helpers.
@@ -79,3 +80,4 @@ Settings is reached from the Dashboard/AppBar in M6 so the existing four-destina
 - `pubspec.lock` requires Dart `>=3.14.3 <4.0.0` and Flutter `>=3.47.0` (because of `material_ui ^1.14.0`); older Flutter SDKs will not satisfy the lockfile.
 - Android release builds currently use debug signing (`android/app/build.gradle.kts`); a production keystore is needed before store distribution.
 - Treat-share percentages and calorie estimates are general guidelines, not veterinary prescriptions; the UI will label results as planning estimates and suggest consulting a veterinarian for specific diets.
+- `LoginScreen` is ready for real credentials, but there is no authentication backend in the project today. Choosing and wiring a provider (e.g., Firebase Auth or Supabase Auth, including `pubspec` dependencies and platform setup) requires an explicit product decision; passwords must never be stored in plain `shared_preferences`.

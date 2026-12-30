@@ -97,6 +97,23 @@ abstract final class AppTheme {
         backgroundColor: scheme.surface,
         indicatorColor: scheme.primaryContainer,
       ),
+      inputDecorationTheme: InputDecorationThemeData(
+        filled: true,
+        fillColor: scheme.surface,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        border: _inputBorder(scheme.outlineVariant, 1),
+        enabledBorder: _inputBorder(scheme.outlineVariant, 1),
+        focusedBorder: _inputBorder(scheme.primary, 1.6),
+        errorBorder: _inputBorder(scheme.error, 1),
+        focusedErrorBorder: _inputBorder(scheme.error, 1.6),
+      ),
+    );
+  }
+
+  static OutlineInputBorder _inputBorder(Color color, double width) {
+    return OutlineInputBorder(
+      borderRadius: BorderRadius.circular(14),
+      borderSide: BorderSide(color: color, width: width),
     );
   }
 }

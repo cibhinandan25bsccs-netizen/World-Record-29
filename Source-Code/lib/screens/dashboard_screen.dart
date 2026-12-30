@@ -4,9 +4,14 @@ import '../theme/app_theme.dart';
 import '../widgets/common_widgets.dart';
 
 class DashboardScreen extends StatelessWidget {
-  const DashboardScreen({super.key, required this.onSelectTab});
+  const DashboardScreen({
+    super.key,
+    required this.onSelectTab,
+    required this.onOpenLogin,
+  });
 
   final ValueChanged<int> onSelectTab;
+  final VoidCallback onOpenLogin;
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +22,11 @@ class DashboardScreen extends StatelessWidget {
       icon: Icons.pets,
       title: 'Train Tail',
       subtitle: 'Positive-reinforcement dog training',
-      trailing: const TagPill(label: 'OFFLINE FIRST'),
+      trailing: OutlinedButton.icon(
+        onPressed: onOpenLogin,
+        icon: const Icon(Icons.person_outline),
+        label: const Text('Sign in'),
+      ),
       children: [
         Container(
           padding: const EdgeInsets.all(22),
