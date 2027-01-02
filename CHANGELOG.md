@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a3cb2b5] - 2027-01-02 11:45:06 IST
+
+- **Progression**: `5a7126d` --> `046c6b8` --> `a3cb2b5`
+- **Old Commit Hash**: `5a7126d` (changelog commit: `046c6b8`)
+- **New Commit Hash**: `a3cb2b5`
+- **Timestamp (IST)**: `2027-01-02 11:45:06 IST`
+- **Commit Message**: `feat(auth): add registration page with validation and sign-up service`
+
+### Progression Summary
+Added a Train Tail registration screen with name, email, password, and confirm password fields with independent visibility toggles and a back-to-sign-in flow.
+Added name and confirm-password Form validation (including mismatch and password-change revalidation) that blocks auth calls until inputs are valid.
+Connected registration to an injectable AuthService.signUpWithEmail interface; the default OfflineAuthService still reports honestly that no auth backend is connected.
+Updated LoginScreen to open registration with the same AuthService, reused a shared StatusBanner, refreshed docs/tests, and Flutter tests could not be run because no SDK is installed.
+
+### Keylogger Report
+Checked setup/keylogger/Windows/logs/ for the latest session log; only .gitkeep is present and no .log files exist.
+Because no keylogger log file was recorded, keystrokes could not be replayed or compared against this commit.
+The commit contents were verified directly from git and contain only the registration screen, validators, AuthService updates, shared status banner, tests, and docs.
+No secrets and no android/local.properties files were included in the staged commit.
+
+---
+
 ## [5a7126d] - 2026-12-30 13:21:38 IST
 
 - **Progression**: `0d4bb80` --> `daadc42` --> `5a7126d`
