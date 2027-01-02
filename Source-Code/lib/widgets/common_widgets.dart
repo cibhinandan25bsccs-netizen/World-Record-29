@@ -369,6 +369,63 @@ class ActionButtonBar extends StatelessWidget {
   }
 }
 
+class StatusBanner extends StatelessWidget {
+  const StatusBanner({
+    super.key,
+    required this.message,
+    this.isError = false,
+    this.isSuccess = false,
+  });
+
+  final String message;
+  final bool isError;
+  final bool isSuccess;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    final background = isError
+        ? scheme.errorContainer
+        : isSuccess
+            ? scheme.primaryContainer
+            : scheme.surfaceContainerHighest;
+    final foreground = isError
+        ? scheme.onErrorContainer
+        : isSuccess
+            ? scheme.onPrimaryContainer
+            : scheme.onSurface;
+    final icon = isError
+        ? Icons.error_outline
+        : isSuccess
+            ? Icons.check_circle_outline
+            : Icons.info_outline;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 20, color: foreground),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              message,
+              style: textTheme.bodyMedium?.copyWith(color: foreground),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class BulletPoint extends StatelessWidget {
   const BulletPoint({super.key, required this.text});
 

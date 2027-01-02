@@ -1,9 +1,10 @@
 /// Authenticated account profile returned by an [AuthService].
 class AuthUser {
-  const AuthUser({required this.uid, required this.email});
+  const AuthUser({required this.uid, required this.email, this.displayName});
 
   final String uid;
   final String email;
+  final String? displayName;
 }
 
 /// Error raised when authentication fails or is unavailable.
@@ -17,12 +18,19 @@ class AuthException implements Exception {
   String toString() => message;
 }
 
-/// Contract for account sign-in and password recovery.
+/// Contract for account registration, sign-in, and password recovery.
 ///
 /// To connect a real backend (for example Firebase Auth or Supabase Auth),
-/// implement this interface and pass it to `LoginScreen(authService: ...)`.
+/// implement this interface and pass it to `LoginScreen(authService: ...)` or
+/// `RegisterScreen(authService: ...)`.
 abstract class AuthService {
   Future<AuthUser> signInWithEmail({required String email, required String password});
+
+  Future<AuthUser> signUpWithEmail({
+    required String name,
+    required String email,
+    required String password,
+  });
 
   Future<void> sendPasswordResetEmail({required String email});
 }
@@ -31,8 +39,8 @@ abstract class AuthService {
 ///
 /// This repository currently has no authentication backend or auth packages
 /// (`firebase_auth`, `supabase`, etc.). This implementation never fakes a
-/// successful sign-in or a sent reset email; it reports that no provider is
-/// connected and reminds the user that training works offline without an account.
+/// successful sign-in, registration, or sent reset email; it reports that no
+/// provider is connected and reminds the user that training works offline.
 class OfflineAuthService implements AuthService {
   const OfflineAuthService();
 
@@ -43,6 +51,18 @@ class OfflineAuthService implements AuthService {
   }) async {
     throw const AuthException(
       'Account sign-in is not connected in this offline build. All training tools work offline without an account.',
+      code: 'auth-unavailable',
+    );
+  }
+
+  @override
+  Future<AuthUser> signUpWithEmail({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    throw const AuthException(
+      'Account registration is not connected in this offline build. All training tools work offline without an account.',
       code: 'auth-unavailable',
     );
   }

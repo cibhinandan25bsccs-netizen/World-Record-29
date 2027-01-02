@@ -5,6 +5,7 @@ import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
 import '../utils/auth_validators.dart';
 import '../widgets/common_widgets.dart';
+import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({
@@ -46,6 +47,15 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _togglePasswordVisibility() {
     setState(() => _obscurePassword = !_obscurePassword);
+  }
+
+  void _openRegister() {
+    FocusScope.of(context).unfocus();
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => RegisterScreen(authService: widget.authService),
+      ),
+    );
   }
 
   void _enterResetMode() {
@@ -257,7 +267,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 4),
                 if (_statusMessage != null) ...[
-                  _AuthStatusBanner(
+                  StatusBanner(
                     message: _statusMessage!,
                     isError: _statusIsError,
                     isSuccess: _signedIn,
@@ -274,6 +284,12 @@ class _LoginScreenState extends State<LoginScreen> {
                         )
                       : const Icon(Icons.lock_open_outlined),
                   label: Text(_isSubmitting ? 'Signing in...' : 'Sign in'),
+                ),
+                const SizedBox(height: 12),
+                OutlinedButton.icon(
+                  onPressed: _isSubmitting ? null : _openRegister,
+                  icon: const Icon(Icons.person_add_outlined),
+                  label: const Text('Create account'),
                 ),
               ],
             ),
@@ -332,7 +348,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 20),
                 if (_statusMessage != null) ...[
-                  _AuthStatusBanner(
+                  StatusBanner(
                     message: _statusMessage!,
                     isError: _statusIsError,
                     isSuccess: !_statusIsError,
@@ -365,59 +381,3 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 }
 
-class _AuthStatusBanner extends StatelessWidget {
-  const _AuthStatusBanner({
-    super.key,
-    required this.message,
-    required this.isError,
-    this.isSuccess = false,
-  });
-
-  final String message;
-  final bool isError;
-  final bool isSuccess;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    final background = isError
-        ? scheme.errorContainer
-        : isSuccess
-            ? scheme.primaryContainer
-            : scheme.surfaceContainerHighest;
-    final foreground = isError
-        ? scheme.onErrorContainer
-        : isSuccess
-            ? scheme.onPrimaryContainer
-            : scheme.onSurface;
-    final icon = isError
-        ? Icons.error_outline
-        : isSuccess
-            ? Icons.check_circle_outline
-            : Icons.info_outline;
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: 20, color: foreground),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              message,
-              style: textTheme.bodyMedium?.copyWith(color: foreground),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}

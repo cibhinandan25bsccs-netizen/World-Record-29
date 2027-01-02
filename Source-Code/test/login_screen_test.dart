@@ -14,6 +14,7 @@ class _FakeAuthService implements AuthService {
   String? lastPassword;
   String? lastResetEmail;
   Object? signInError;
+  Object? signUpError;
   Object? resetError;
 
   @override
@@ -27,6 +28,17 @@ class _FakeAuthService implements AuthService {
     final error = signInError;
     if (error != null) throw error;
     return AuthUser(uid: 'fake-uid', email: email);
+  }
+
+  @override
+  Future<AuthUser> signUpWithEmail({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    final error = signUpError;
+    if (error != null) throw error;
+    return AuthUser(uid: 'fake-uid', email: email, displayName: name);
   }
 
   @override
